@@ -1,0 +1,2 @@
+Depose ici tes fichiers voix .ogg (start, countdown, select, level_1 a level_5, pause, exhausted).
+Voir voix/SCRIPT_VOIX.md
