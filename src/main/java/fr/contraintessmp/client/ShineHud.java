@@ -191,12 +191,12 @@ final class ShineHud {
             Gfx.textRight(c, tr, done ? "OK !" : "reste " + left + " s", x + w - 7, ry, 0.8f, col, true);
             Gfx.text(c, tr, "prochain contrôle dans " + cycle + " s", x + 7, ry + 10, 0.58f, Gfx.GRAY, false);
             // Grosse barre qui se remplit en continu tant que le joueur reste accroupi
-            float done = TimedRulesView.SNEAK_NEED_SEC - left;
+            float progress = TimedRulesView.SNEAK_NEED_SEC - left;
             var me = MinecraftClient.getInstance().player;
             if (!(left <= 0) && me != null && me.isSneaking()) {
-                done += Math.min(1f, (System.currentTimeMillis() - ClientState.receivedMs) / 1000f);
+                progress += Math.min(1f, (System.currentTimeMillis() - ClientState.receivedMs) / 1000f);
             }
-            float ratio = Gfx.clamp01(done / TimedRulesView.SNEAK_NEED_SEC);
+            float ratio = Gfx.clamp01(progress / TimedRulesView.SNEAK_NEED_SEC);
             int bx = x + 7, by = ry + 19, bw = w - 14, bh = 12;
             c.fill(bx - 1, by - 1, bx + bw + 1, by + bh + 1, Gfx.OUTLINE);
             c.fill(bx, by, bx + bw, by + bh, Gfx.PLUM_LIGHT);
@@ -205,7 +205,7 @@ final class ShineHud {
                 c.fill(bx, by, bx + fill, by + bh, col);
                 c.fill(bx, by, bx + fill, by + 2, Gfx.alpha(0xFFFFFFFF, 0.35f)); // reflet
             }
-            Gfx.textCentered(c, tr, Math.min(TimedRulesView.SNEAK_NEED_SEC, (int) done) + " / " + TimedRulesView.SNEAK_NEED_SEC + " s",
+            Gfx.textCentered(c, tr, Math.min(TimedRulesView.SNEAK_NEED_SEC, (int) progress) + " / " + TimedRulesView.SNEAK_NEED_SEC + " s",
                 bx + bw / 2f, by + 2.5f, 0.75f, Gfx.WHITE, true);
             ry += 40;
         }
